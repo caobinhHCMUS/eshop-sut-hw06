@@ -1,0 +1,23 @@
+{
+  "info": {
+    "_postman_id": "23120216-hw06-eshop-api-testing",
+    "name": "EShop HW06 API Testing",
+    "description": "Starter collection for FR-04 Profile, FR-08 Checkout, and FR-17 Admin Coupons.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    }
+  ]
+}

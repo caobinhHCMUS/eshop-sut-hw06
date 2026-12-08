@@ -1,0 +1,10 @@
+flowchart TD
+    U[User / Tester] --> S[HW06 Agent Skill]
+    S --> I[Input: approved API spec and test scope]
+    I --> P[Plan: derive test scenarios]
+    P --> G[Generate: Postman requests and assertions]
+    G --> R[Review: validate coverage and constraints]
+    R --> O[Output: HW6/postman and HW6/docs]
+    O --> E[Execute: Newman]
+    E --> X[Reports: HW6/reports]
+    E --> L[Audit log: HW6/docs/AI_Audit_Report.md]
