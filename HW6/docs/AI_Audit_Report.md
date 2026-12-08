@@ -11,3 +11,4 @@
 | Ngày giờ | Bước | Prompt | Tóm tắt Output |
 |---|---|---|---|
 | 2026-12-08 16:39 +07:00 | Initialize | Thiết lập workspace HW6, tạo cấu trúc và file khung; commit riêng, không chỉnh mã SUT. | Tạo bộ khung HW6 và tài liệu khởi tạo; chưa sinh test case hoặc chạy test. |
+| 2026-12-08 16:50 +07:00 | Generate | Sinh test cases API 1 bằng Equivalence Partitioning và Boundary Value Analysis, chỉ theo api_specification.md, cho phép bổ sung quy tắc phone từ FR-04. | Tạo `api1_users_me_testcases.md` với 44 trường hợp cho `name`, `shipping_address`, `phone`; ghi rõ các status/expected chưa được đặc tả là TBD, không dùng controller làm oracle. |
