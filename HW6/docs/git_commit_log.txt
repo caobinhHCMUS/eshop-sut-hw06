@@ -1,3 +1,40 @@
+commit 2c27d902bc3dcfd07d5e043bb1e556954c83ec76
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:13:51 2026 +0700
+
+    fix(hw06): save commit log as UTF-8 text
+
+ HW6/docs/git_commit_log.txt | Bin 29082 -> 14142 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 08896cdb37d82fd2e9d9355945df0096698bd62f
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:12:54 2026 +0700
+
+    docs(hw06): complete final reports, excel suite, skill and git log
+
+ HW6/README.md                                |    71 +-
+ HW6/docs/23120216_HW06_Report.md             |    83 +-
+ HW6/docs/AI_Audit_Report.md                  |     1 +
+ HW6/docs/AI_Critique.md                      |     3 +
+ HW6/docs/TC_FR04_Profile.md                  |    14 +-
+ HW6/docs/TC_FR08_Checkout.md                 |    14 +-
+ HW6/docs/TC_FR17_Admin_Coupons.md            |    15 +-
+ HW6/docs/api3_admin_coupons_testcases.md     |    22 +
+ HW6/docs/git_commit_log.txt                  |   Bin 0 -> 29082 bytes
+ HW6/reports/23120216_HW06_TestCases.xlsx     |   Bin 0 -> 22538 bytes
+ HW6/reports/api2_newman_report.html          |   274 +-
+ HW6/reports/api2_newman_reviewed_report.html |   274 +-
+ HW6/reports/build_testcases_workbook.py      |   203 +
+ HW6/reports/data_driven_report.html          |    12 +-
+ HW6/reports/full_newman_report.html          | 41887 +++++++++++++++++++++++++
+ HW6/skill/SKILL.md                           |    62 +-
+ HW6/skill/agent_skill_architecture.mmd       |    24 +-
+ HW6/skill/architecture_diagram.mmd           |    19 +
+ HW6/skill/pseudocode.md                      |    21 +-
+ HW6/skill/test_generator_pseudocode.py       |    67 +
+ 20 files changed, 42658 insertions(+), 408 deletions(-)
+
 commit d515febd6d2a7d1eba90f09b042c42255c6c85bf
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:02:07 2026 +0700

@@ -8,6 +8,9 @@
 ## Deliverables
 
 - Báo cáo chính: [docs/23120216_HW06_Report.md](./docs/23120216_HW06_Report.md)
+- Báo cáo chính PDF: [docs/23120216_HW06_Report.pdf](./docs/23120216_HW06_Report.pdf)
+- Nhật ký AI PDF: [docs/AI_Audit_Report.pdf](./docs/AI_Audit_Report.pdf)
+- AI Critique PDF: [docs/AI_Critique.pdf](./docs/AI_Critique.pdf)
 - Test-case workbook: [reports/23120216_HW06_TestCases.xlsx](./reports/23120216_HW06_TestCases.xlsx)
 - API test cases: [API 1](./docs/api1_users_me_testcases.md), [API 2](./docs/api2_checkout_testcases.md), [API 3](./docs/api3_admin_coupons_testcases.md)
 - Bug report: [docs/Bug_Report.md](./docs/Bug_Report.md)
@@ -43,7 +46,7 @@ Rubric và thang điểm chính thức không có trong workspace. Bảng dướ
 
 - `docs/` — test cases, final report, AI audit/critique, defects, CI/CD evidence.
 - `postman/` — collection, environment, CSV/JSON test data.
-- `reports/` — Newman HTML, Excel workbook, and workbook-generation script.
+- `reports/` — Newman HTML, Excel workbook, and workbook/PDF generation scripts.
 - `skill/` — G9.5 Agent Skill, pseudocode, Mermaid architecture sources.
 
 ## Completion status
@@ -55,3 +58,5 @@ Rubric và thang điểm chính thức không có trong workspace. Bảng dướ
 - [x] Bug report and final summary report
 - [x] Agent Skill, architecture, and pseudocode
 - [x] AI critique and AI audit log
+- [ ] Postman Console screenshot showing `X-Student-Id: 23120216`
+- [ ] Rendered `skill/test_generator_diagram.png` embedded in the final report
