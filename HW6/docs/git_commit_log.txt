@@ -1,3 +1,18 @@
+commit 930745e1c7a352085caea4f7987c8777d28f488d
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:25:31 2026 +0700
+
+    docs(hw06): record verified Newman execution evidence
+
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ HW6/docs/23120216_HW06_Report.pdf | Bin 93029 -> 93029 bytes
+ HW6/docs/AI_Audit_Report.md       |   1 +
+ HW6/docs/AI_Audit_Report.pdf      | Bin 89010 -> 89269 bytes
+ HW6/docs/AI_Critique.pdf          | Bin 79632 -> 79632 bytes
+ HW6/docs/git_commit_log.txt       |  11 +++++++++++
+ 5 files changed, 12 insertions(+)
+
 commit d80723ac585bfc426ab2adb9460a1ad247bc3521
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:24:40 2026 +0700
