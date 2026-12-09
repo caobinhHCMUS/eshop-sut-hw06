@@ -45,7 +45,7 @@ Rubric và thang điểm chính thức không có trong workspace. Bảng dướ
 ## Workspace map
 
 - `docs/` — test cases, final report, AI audit/critique, defects, CI/CD evidence.
-- `postman/` — collection, environment, CSV/JSON test data.
+- `postman/` — collection, `EShop_Local.postman_environment.json`, CSV/JSON test data.
 - `reports/` — Newman HTML, Excel workbook, and workbook/PDF generation scripts.
 - `skill/` — G9.5 Agent Skill, pseudocode, Mermaid architecture sources.
 
