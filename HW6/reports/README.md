@@ -1,4 +1,4 @@
 # Generated Reports
 
-Newman HTML reports and the Excel Test Cases workbook will be written here.
-No execution report or workbook has been generated yet.
+- `data_driven_report.html` — Newman HTML Extra report for the six-row coupon data-driven run.
+- Other Newman execution reports and the Excel Test Cases workbook belong in this directory.

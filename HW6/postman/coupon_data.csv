@@ -1,0 +1,7 @@
+code,type,discount_value,min_order_amount,expired_at,max_uses_per_user,expected_status,expected_result
+DD_PERCENT_ZERO,percent,0,0,2099-12-31,1,200,created
+DD_PERCENT_STANDARD,percent,15,100000,2099-12-31,1,200,created
+DD_PERCENT_MAX,percent,100,0,2099-12-31,1,200,created
+DD_PERCENT_OVER_MAX,percent,101,0,2099-12-31,1,400,rejected
+DD_FIXED_ZERO,fixed,0,0,2099-12-31,1,200,created
+DD_FIXED_STANDARD,fixed,50000,0,2099-12-31,1,200,created
