@@ -1,3 +1,21 @@
+commit a8fa005869cedd1f9588174dbc7fc85dae088736
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:24:32 2026 +0700
+
+    chore(hw6): final check and export submission package
+
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ HW6/README.md                                    |   2 +-
+ HW6/docs/23120216_HW06_Report.md                 |  14 +++++++++++-
+ HW6/docs/23120216_HW06_Report.pdf                | Bin 92248 -> 93029 bytes
+ HW6/docs/AI_Audit_Report.md                      |   1 +
+ HW6/docs/AI_Audit_Report.pdf                     | Bin 88582 -> 89010 bytes
+ HW6/docs/AI_Critique.pdf                         | Bin 79632 -> 79632 bytes
+ HW6/docs/git_commit_log.txt                      |  11 ++++++++++
+ HW6/postman/EShop_Local.postman_environment.json |  26 +++++++++++++++++++++++
+ 8 files changed, 52 insertions(+), 2 deletions(-)
+
 commit b6581a638236f6a0cb67a55237e67154aeaed219
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:21:30 2026 +0700
