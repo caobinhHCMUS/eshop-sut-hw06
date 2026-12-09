@@ -38,17 +38,17 @@ npx --yes --package newman --package newman-reporter-htmlextra newman run \
   --reporter-htmlextra-export HW6/reports/data_driven_report.html
 ```
 
-## GitHub Actions execution evidence
+## Execution evidence
 
-Paste the run URL and screenshot for one successful run and one run with exactly one failing test case. Do not mark a run as completed until its actual Actions result is available.
-
-| Run | Result | GitHub Actions URL | Screenshot |
+| Run | Result | URL / Report | Screenshot |
 |---|---|---|---|
-| 1 | Pass — 100% (all data rows pass) | [Paste run URL here] | [Paste screenshot here] |
-| 2 | Fail — 1 test case | [Paste run URL here] | [Paste screenshot here] |
+| 1 | Pass — 100% locally (6/6 data rows) | Local Newman report: [`data_driven_report.html`](../reports/data_driven_report.html) | [Paste screenshot here] |
+| 2 | Fail — 1 data row (101-percent coupon) | [GitHub Actions run #1](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414) | [Paste screenshot here] |
+
+The failed run uploaded [the Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414/artifacts/16249906785). The run contained 30 assertions; the 101-percent row returned HTTP 200 instead of the expected 400, failing the status and validation-error assertions.
 
 ### Notes
 
-- The second row is an evidence placeholder for an actual failing Actions execution; no URL or screenshot is fabricated by this report.
+- The local passing run used the currently modified working-tree SUT. The pushed commit did not include that local percentage-bound fix, so the Actions run correctly detected the regression in the repository's committed backend.
 - `coupon_data.csv` expects the implemented percentage bounds `[0, 100]`. If the API contract changes, update the CSV expected values and corresponding assertions together.
-- The 101-percent row is intentionally expected to return HTTP 400. If the branch's SUT does not yet include the coupon-bound fix, this single data row should reveal that regression.
+- The 101-percent row is intentionally expected to return HTTP 400; it is the single failing data row in the recorded Actions run.
