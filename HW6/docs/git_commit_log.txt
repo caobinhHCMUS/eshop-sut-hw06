@@ -1,3 +1,21 @@
+commit f976e7bd8edaecfc014dc0d702a87957400273a6
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:21:16 2026 +0700
+
+    docs(hw06): audit submission checklist and add PDFs
+
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ HW6/README.md                     |   7 +-
+ HW6/docs/23120216_HW06_Report.md  |   1 +
+ HW6/docs/23120216_HW06_Report.pdf | Bin 0 -> 92248 bytes
+ HW6/docs/AI_Audit_Report.md       |   1 +
+ HW6/docs/AI_Audit_Report.pdf      | Bin 0 -> 88582 bytes
+ HW6/docs/AI_Critique.pdf          | Bin 0 -> 79632 bytes
+ HW6/docs/git_commit_log.txt       |  37 ++++
+ HW6/reports/markdown_to_pdf.py    | 371 ++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 416 insertions(+), 1 deletion(-)
+
 commit 2c27d902bc3dcfd07d5e043bb1e556954c83ec76
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:13:51 2026 +0700
