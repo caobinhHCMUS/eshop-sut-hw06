@@ -12,6 +12,7 @@
 ## Resolution và kiểm thử sau khi sửa
 
 - **Trạng thái:** Đã sửa các lỗi xác nhận được và push lên `main` tại commit `3db94b6`; đã tạo 5 GitHub Issues thật trên repository cá nhân.
+- **Ảnh chụp Issues:** Có đủ 5 ảnh cho 5 mục Bug (`bug_01.png`–`bug_05.png`).
 - **Báo cáo hồi quy mới nhất:** `HW6/reports/full_newman_report.html`.
 - **Kết quả:** 220 requests, 517 assertions, **0 FAIL** trên runtime/database cô lập sạch.
 - `TC_API2_020` và `TC_API2_031` pass sau khi thêm kiểm tra cart rỗng và yêu cầu scheme Bearer.
@@ -66,11 +67,9 @@
   ```
 - **Expected Result (theo spec):** `api_specification.md` không quy định cart phải có item, cũng không định nghĩa status/error body cho trường hợp cart rỗng. Theo business rule đã yêu cầu trong bài HW06, server phải từ chối checkout và không tạo order; status cụ thể cần được chốt trong contract.
 - **Actual Result:** HTTP `200`; order mới được tạo ở trạng thái `pending` với total `200000` dù cart rỗng.
+![Screenshot BUG-01](./images/bug_01.png)
 - **Classification:** Genuine Bug theo business rule HW06; chưa phải vi phạm được mô tả rõ trong API spec.
 - **Resolution:** Đã thêm kiểm tra cart rỗng (HTTP `400`); `TC_API2_020` pass trong Newman run mới nhất.
-- **GitHub Issue screenshot:**
-
-  [Chèn ảnh chụp màn hình GitHub Issue tại đây]
 
 ### Bug HW6-API2-002 — Chấp nhận Authorization scheme không phải Bearer
 
@@ -96,11 +95,9 @@
   ```
 - **Expected Result (theo spec):** Chỉ chấp nhận `Authorization: Bearer <token>`. Request sai scheme phải bị từ chối; spec không ấn định mã lỗi xác thực cụ thể.
 - **Actual Result:** HTTP `200`; order được tạo thành công.
+![Screenshot BUG-02](./images/bug_02.png)
 - **Classification:** Genuine Bug — trực tiếp trái yêu cầu authentication trong API spec.
 - **Resolution:** Middleware hiện yêu cầu scheme Bearer; `TC_API2_031` pass trong Newman run mới nhất.
-- **GitHub Issue screenshot:**
-
-  [Chèn ảnh chụp màn hình GitHub Issue tại đây]
 
 ### Bug HW6-API1-001 — Mass Assignment cho phép user tự sửa role
 
@@ -129,11 +126,9 @@
   ```
 - **Expected Result (theo spec):** API chỉ cho cập nhật thông tin cá nhân cơ bản; role không nằm trong body mẫu và không được phép do user tự sửa. Spec không nêu status cụ thể cho field ngoài schema.
 - **Actual Result:** Response `{"message":"Profile updated"}`; lần đăng nhập kế tiếp trả user với `role: "admin"`.
+![Screenshot BUG-03](./images/bug_03.png)
 - **Classification:** Genuine security bug đã xác minh thủ công trên runtime cô lập; cần thêm Newman execution để ghi nhận kết quả tự động.
 - **Resolution:** Profile update chỉ ghi `name`, `shipping_address`, `phone`; regression API 1 xác nhận role vẫn là `user`.
-- **GitHub Issue screenshot:**
-
-  [Chèn ảnh chụp màn hình GitHub Issue tại đây]
 
 ### Bug HW6-API3-001 — API Admin không enforce role Admin
 
@@ -152,11 +147,9 @@
   ```
 - **Expected Result (theo spec):** Mục 6 quy định tất cả API Admin yêu cầu Bearer token **và** tài khoản có quyền Admin. User thường phải bị từ chối (thông thường HTTP `403`).
 - **Actual Result:** HTTP `200`; response chứa danh sách người dùng.
+![Screenshot BUG-04](./images/bug_04.png)
 - **Classification:** Genuine RBAC bug — vi phạm yêu cầu role Admin trong API spec; xác minh thủ công trên runtime cô lập.
 - **Resolution:** Thêm `requireAdmin` cho các API được phân loại Admin trong spec; regression API 3 xác nhận regular user bị từ chối với HTTP `403`.
-- **GitHub Issue screenshot:**
-
-  [Chèn ảnh chụp màn hình GitHub Issue tại đây]
 
 ### Bug HW6-API3-002 — Coupon phần trăm vượt 100 tạo total sai dấu
 
@@ -189,11 +182,9 @@
   ```
 - **Expected Result (theo spec):** Spec minh họa `type: "percent"` với `discount_value: 15` như giảm 15%; giới hạn tối đa không được ghi thành validation rule trong spec. Theo business rule HW06, phần trăm trên 100 phải bị từ chối và không được làm tổng thanh toán tăng sai lệch.
 - **Actual Result:** Tạo coupon thành công; apply trả `discount_amount: -50000000` và `final_amount: 50500000`.
+![Screenshot BUG-05](./images/bug_05.png)
 - **Classification:** Genuine calculation/validation bug theo ý nghĩa phần trăm của coupon và rule HW06; formal max-bound cần được bổ sung vào spec.
 - **Resolution:** Tạo percent coupon ngoài `[0,100]` trả HTTP `400`; tính coupon percent theo `floor(total * percent / 100)`. Newman xác nhận 101 bị từ chối và 15% cho kết quả đúng.
-- **GitHub Issue screenshot:**
-
-  [Chèn ảnh chụp màn hình GitHub Issue tại đây]
 
 ## Không tạo Bug Issue từ các FAIL chưa đủ căn cứ
 
