@@ -1,7 +1,7 @@
 # GitHub Issue Drafts — HW06
 
 > Each section is a standalone issue body. The API 1/API 3 findings were verified with targeted requests against a disposable runtime; Newman HTML reports for those APIs were not present in the workspace.
-> These findings have since been fixed locally and pass the full regression collection. The five reports below were created as GitHub Issues on `caobinhHCMUS/eshop-sut-hw06`:
+> These findings have since been fixed and pushed to `main` at commit `3db94b6`; the full regression collection passes. The five reports below were created as GitHub Issues on `caobinhHCMUS/eshop-sut-hw06`:
 > [#1](https://github.com/caobinhHCMUS/eshop-sut-hw06/issues/1), [#2](https://github.com/caobinhHCMUS/eshop-sut-hw06/issues/2), [#3](https://github.com/caobinhHCMUS/eshop-sut-hw06/issues/3), [#4](https://github.com/caobinhHCMUS/eshop-sut-hw06/issues/4), [#5](https://github.com/caobinhHCMUS/eshop-sut-hw06/issues/5).
 
 ## Issue 1 — Checkout succeeds with an empty cart

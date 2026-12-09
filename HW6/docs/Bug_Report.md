@@ -11,7 +11,7 @@
 
 ## Resolution và kiểm thử sau khi sửa
 
-- **Trạng thái:** Đã sửa các lỗi xác nhận được trong local worktree; đã tạo 5 GitHub Issues thật trên repository cá nhân.
+- **Trạng thái:** Đã sửa các lỗi xác nhận được và push lên `main` tại commit `3db94b6`; đã tạo 5 GitHub Issues thật trên repository cá nhân.
 - **Báo cáo hồi quy mới nhất:** `HW6/reports/full_newman_report.html`.
 - **Kết quả:** 220 requests, 517 assertions, **0 FAIL** trên runtime/database cô lập sạch.
 - `TC_API2_020` và `TC_API2_031` pass sau khi thêm kiểm tra cart rỗng và yêu cầu scheme Bearer.

@@ -42,13 +42,13 @@ npx --yes --package newman --package newman-reporter-htmlextra newman run \
 
 | Run | Result | URL / Report | Screenshot |
 |---|---|---|---|
-| 1 | Pass — 100% locally (6/6 data rows) | Local Newman report: [`data_driven_report.html`](../reports/data_driven_report.html) | [Paste screenshot here] |
+| 1 | Pass — 100% (6/6 data rows) | [GitHub Actions run #3](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230432060) | [Paste screenshot here] |
 | 2 | Fail — 1 data row (101-percent coupon) | [GitHub Actions run #1](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414) | [Paste screenshot here] |
 
-The failed run uploaded [the Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414/artifacts/16249906785). The run contained 30 assertions; the 101-percent row returned HTTP 200 instead of the expected 400, failing the status and validation-error assertions.
+The passing run uploaded [the Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230432060/artifacts/16248613404). The failed run uploaded [its Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414/artifacts/16249906785). It contained 30 assertions; the 101-percent row returned HTTP 200 instead of the expected 400, failing the status and validation-error assertions.
 
 ### Notes
 
-- The local passing run used the currently modified working-tree SUT. The pushed commit did not include that local percentage-bound fix, so the Actions run correctly detected the regression in the repository's committed backend.
+- The failing run preceded commit `3db94b6`, which persisted the previously verified API security and coupon fixes. The subsequent Actions run passed all six rows.
 - `coupon_data.csv` expects the implemented percentage bounds `[0, 100]`. If the API contract changes, update the CSV expected values and corresponding assertions together.
 - The 101-percent row is intentionally expected to return HTTP 400; it is the single failing data row in the recorded Actions run.
