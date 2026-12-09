@@ -4,6 +4,8 @@
 
 Workflow: `.github/workflows/api-tests.yml`
 
+![CI/CD Workflow Overview](./images/cicd_overview.png)
+
 - **Triggers:** push to `main` and manual `workflow_dispatch`.
 - **Runner:** GitHub-hosted Ubuntu runner with Node.js 22.
 - **Dependencies:** installs the backend package-lock dependencies with `npm ci`, then installs Newman and the HTML Extra reporter.
@@ -40,15 +42,22 @@ npx --yes --package newman --package newman-reporter-htmlextra newman run \
 
 ## Execution evidence
 
-| Run | Result | URL / Report | Screenshot |
-|---|---|---|---|
-| 1 | Pass — 100% (6/6 data rows) | [GitHub Actions run #3](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230432060) | [Paste screenshot here] |
-| 2 | Fail — 1 data row (101-percent coupon) | [GitHub Actions run #1](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414) | [Paste screenshot here] |
+### Sample Run 1 — All Passing
 
-The passing run uploaded [the Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230432060/artifacts/16248613404). The failed run uploaded [its Newman report artifact](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230166414/artifacts/16249906785). It contained 30 assertions; the 101-percent row returned HTTP 200 instead of the expected 400, failing the status and validation-error assertions.
+- **Commit:** [`3db94b6`](https://github.com/caobinhHCMUS/eshop-sut-hw06/commit/3db94b6) (`fix(api): persist HW06 coupon and security fixes`)
+- **GitHub Actions:** [View run](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230707685)
+- **Result:** Pass — all data-driven cases passed.
+- **Evidence:** ![CI/CD Run Pass](./images/cicd_pass.png)
+
+### Sample Run 2 — Failing Test Case
+
+- **Commit:** [`49cc5a4`](https://github.com/caobinhHCMUS/eshop-sut-hw06/commit/49cc5a4) (`ci: add data-driven tests and github actions workflow`)
+- **GitHub Actions:** [View run](https://github.com/caobinhHCMUS/eshop-sut-hw06/actions/runs/48230378514)
+- **Result:** Fail — the 101-percent coupon row returned HTTP 200 instead of the expected HTTP 400, causing the status and validation-error assertions to fail.
+- **Evidence:** ![CI/CD Run Fail](./images/cicd_fail.png)
 
 ### Notes
 
-- The failing run preceded commit `3db94b6`, which persisted the previously verified API security and coupon fixes. The subsequent Actions run passed all six rows.
+- The failing sample run demonstrates that the workflow fails when a Newman assertion detects behavior that does not match the expected result. The all-passing sample run records the later validation after the API fixes.
 - `coupon_data.csv` expects the implemented percentage bounds `[0, 100]`. If the API contract changes, update the CSV expected values and corresponding assertions together.
-- The 101-percent row is intentionally expected to return HTTP 400; it is the single failing data row in the recorded Actions run.
+- The 101-percent row is intentionally expected to return HTTP 400.
