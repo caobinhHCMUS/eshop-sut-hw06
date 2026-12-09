@@ -99,14 +99,23 @@ app.post("/api/reset-password", (req, res) => {
 
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
-  const token = authHeader && authHeader.split(" ")[1];
-  if (token == null) return res.status(401).json({ error: "Unauthorized" });
+  const match =
+    typeof authHeader === "string" &&
+    /^Bearer\s+(\S+)$/i.exec(authHeader.trim());
+  if (!match) return res.status(401).json({ error: "Unauthorized" });
 
-  jwt.verify(token, SECRET_KEY, (err, user) => {
+  jwt.verify(match[1], SECRET_KEY, (err, user) => {
     if (err) return res.status(403).json({ error: "Forbidden" });
     req.user = user;
     next();
   });
+};
+
+const requireAdmin = (req, res, next) => {
+  if (!req.user || req.user.role !== "admin") {
+    return res.status(403).json({ error: "Forbidden" });
+  }
+  next();
 };
 
 app.get("/api/users/me", authenticateToken, (req, res) => {
@@ -116,22 +125,15 @@ app.get("/api/users/me", authenticateToken, (req, res) => {
 });
 
 app.put("/api/users/me", authenticateToken, (req, res) => {
-  const { name, shipping_address, phone, role } = req.body;
-
-  let query = "UPDATE users SET name = ?, shipping_address = ?, phone = ?";
-  let params = [name, shipping_address, phone];
-
-  if (role) {
-    query += ", role = ?";
-    params.push(role);
-  }
-  query += " WHERE id = ?";
-  params.push(req.user.id);
-
-  db.run(query, params, function (err) {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: "Profile updated" });
-  });
+  const { name, shipping_address, phone } = req.body;
+  db.run(
+    "UPDATE users SET name = ?, shipping_address = ?, phone = ? WHERE id = ?",
+    [name, shipping_address, phone, req.user.id],
+    function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ message: "Profile updated" });
+    },
+  );
 });
 
 // ==========================================
@@ -164,7 +166,7 @@ app.get("/api/products/:id", (req, res) => {
   });
 });
 
-app.post("/api/products", (req, res) => {
+app.post("/api/products", authenticateToken, requireAdmin, (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
   db.run(
     "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
@@ -176,7 +178,7 @@ app.post("/api/products", (req, res) => {
   );
 });
 
-app.put("/api/products/:id", (req, res) => {
+app.put("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
   db.run(
     "UPDATE products SET name = ?, price = ?, description = ?, imageUrl = ?, category_id = ? WHERE id = ?",
@@ -188,7 +190,7 @@ app.put("/api/products/:id", (req, res) => {
   );
 });
 
-app.delete("/api/products/:id", (req, res) => {
+app.delete("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
   db.run("DELETE FROM products WHERE id = ?", [req.params.id], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: "Product deleted" });
@@ -196,49 +198,54 @@ app.delete("/api/products/:id", (req, res) => {
 });
 
 // Import products from CSV (parsed on frontend, sent as JSON array)
-app.post("/api/admin/import-products", authenticateToken, (req, res) => {
-  const { products: rows } = req.body;
+app.post(
+  "/api/admin/import-products",
+  authenticateToken,
+  requireAdmin,
+  (req, res) => {
+    const { products: rows } = req.body;
 
-  if (!rows || !Array.isArray(rows) || rows.length === 0) {
-    return res.status(400).json({ error: "Không có dữ liệu để import" });
-  }
-
-  let inserted = 0;
-  let errors = [];
-
-  const stmt = db.prepare(
-    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-  );
-
-  rows.forEach((row, index) => {
-    if (!row.name) {
-      errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
-      return;
+    if (!rows || !Array.isArray(rows) || rows.length === 0) {
+      return res.status(400).json({ error: "Không có dữ liệu để import" });
     }
-    stmt.run(
-      row.name,
-      row.price,
-      row.description || "",
-      row.imageUrl || "",
-      row.category_id || 1,
-      function (err) {
-        if (err) {
-          errors.push(`Hàng ${index + 2}: ${err.message}`);
-        } else {
-          inserted++;
-        }
-      },
-    );
-  });
 
-  stmt.finalize(() => {
-    res.json({
-      message: `Import hoàn tất: ${inserted}/${rows.length} sản phẩm được thêm`,
-      inserted,
-      errors,
+    let inserted = 0;
+    let errors = [];
+
+    const stmt = db.prepare(
+      "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
+    );
+
+    rows.forEach((row, index) => {
+      if (!row.name) {
+        errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
+        return;
+      }
+      stmt.run(
+        row.name,
+        row.price,
+        row.description || "",
+        row.imageUrl || "",
+        row.category_id || 1,
+        function (err) {
+          if (err) {
+            errors.push(`Hàng ${index + 2}: ${err.message}`);
+          } else {
+            inserted++;
+          }
+        },
+      );
     });
-  });
-});
+
+    stmt.finalize(() => {
+      res.json({
+        message: `Import hoàn tất: ${inserted}/${rows.length} sản phẩm được thêm`,
+        inserted,
+        errors,
+      });
+    });
+  },
+);
 
 app.get("/api/categories", (req, res) => {
   db.all("SELECT * FROM categories", [], (err, rows) => {
@@ -297,6 +304,11 @@ app.post("/api/cart", authenticateToken, (req, res) => {
 app.post("/api/checkout", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const { total_amount, shipping_address } = req.body;
+  const cart = userCarts[userId] || [];
+
+  if (cart.length === 0) {
+    return res.status(400).json({ error: "Cart is empty" });
+  }
 
   db.run(
     "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
@@ -353,7 +365,7 @@ app.get("/api/orders/:id", (req, res) => {
 // ==========================================
 
 // GET all coupons (public - for admin display)
-app.get("/api/coupons", authenticateToken, (req, res) => {
+app.get("/api/coupons", authenticateToken, requireAdmin, (req, res) => {
   db.all("SELECT * FROM coupons", [], (err, rows) => {
     res.json(rows);
   });
@@ -383,6 +395,11 @@ app.post("/api/apply-coupon", (req, res) => {
           return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
         }
 
+        const discount_amount =
+          coupon.type === "percent"
+            ? Math.floor((total_amount * coupon.discount_value) / 100)
+            : coupon.discount_value;
+
         if (user_id) {
           db.get(
             "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
@@ -392,15 +409,6 @@ app.post("/api/apply-coupon", (req, res) => {
                 return res.status(400).json({
                   error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
                 });
-              }
-
-              let discount_amount = 0;
-              if (coupon.type === "percent") {
-                discount_amount = Math.floor(
-                  total_amount * (1 - coupon.discount_value),
-                );
-              } else {
-                discount_amount = coupon.discount_value;
               }
 
               const final_amount = total_amount - discount_amount;
@@ -414,14 +422,6 @@ app.post("/api/apply-coupon", (req, res) => {
             },
           );
         } else {
-          let discount_amount = 0;
-          if (coupon.type === "percent") {
-            discount_amount = Math.floor(
-              total_amount * (1 - coupon.discount_value),
-            );
-          } else {
-            discount_amount = coupon.discount_value;
-          }
           const final_amount = total_amount - discount_amount;
           return res.json({
             success: true,
@@ -454,7 +454,7 @@ app.post("/api/coupon-usage", authenticateToken, (req, res) => {
 });
 
 // ADMIN: CRUD Coupons
-app.post("/api/admin/coupons", authenticateToken, (req, res) => {
+app.post("/api/admin/coupons", authenticateToken, requireAdmin, (req, res) => {
   const {
     code,
     type,
@@ -463,6 +463,17 @@ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
     expired_at,
     max_uses_per_user,
   } = req.body;
+  if (
+    type === "percent" &&
+    (typeof discount_value !== "number" ||
+      !Number.isFinite(discount_value) ||
+      discount_value < 0 ||
+      discount_value > 100)
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Percentage discount must be between 0 and 100" });
+  }
   db.run(
     "INSERT INTO coupons (code, type, discount_value, min_order_amount, expired_at, max_uses_per_user) VALUES (?, ?, ?, ?, ?, ?)",
     [
@@ -480,18 +491,23 @@ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
   );
 });
 
-app.delete("/api/admin/coupons/:id", authenticateToken, (req, res) => {
-  db.run("DELETE FROM coupons WHERE id = ?", [req.params.id], function (err) {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: "Coupon deleted" });
-  });
-});
+app.delete(
+  "/api/admin/coupons/:id",
+  authenticateToken,
+  requireAdmin,
+  (req, res) => {
+    db.run("DELETE FROM coupons WHERE id = ?", [req.params.id], function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ message: "Coupon deleted" });
+    });
+  },
+);
 
 // ==========================================
 // ADMIN APIS
 // ==========================================
 
-app.get("/api/admin/users", authenticateToken, (req, res) => {
+app.get("/api/admin/users", authenticateToken, requireAdmin, (req, res) => {
   db.all(
     "SELECT id, name, email, role, login_attempts, locked_until, shipping_address FROM users",
     [],
@@ -501,13 +517,18 @@ app.get("/api/admin/users", authenticateToken, (req, res) => {
   );
 });
 
-app.delete("/api/admin/users/:id", authenticateToken, (req, res) => {
-  db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
-    res.json({ message: "User deleted" });
-  });
-});
+app.delete(
+  "/api/admin/users/:id",
+  authenticateToken,
+  requireAdmin,
+  (req, res) => {
+    db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
+      res.json({ message: "User deleted" });
+    });
+  },
+);
 
-app.get("/api/admin/orders", authenticateToken, (req, res) => {
+app.get("/api/admin/orders", authenticateToken, requireAdmin, (req, res) => {
   db.all(
     `
         SELECT orders.*, users.name as user_name 
@@ -522,49 +543,53 @@ app.get("/api/admin/orders", authenticateToken, (req, res) => {
   );
 });
 
-app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
-  const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
+app.put(
+  "/api/admin/orders/:id/status",
+  authenticateToken,
+  requireAdmin,
+  (req, res) => {
+    const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
 
-  db.get(
-    "SELECT status FROM orders WHERE id = ?",
-    [req.params.id],
-    (err, order) => {
-      if (!order) return res.status(404).json({ error: "Order not found" });
+    db.get(
+      "SELECT status FROM orders WHERE id = ?",
+      [req.params.id],
+      (err, order) => {
+        if (!order) return res.status(404).json({ error: "Order not found" });
 
-      const currentStatus = order.status;
-      let isValidTransition = false;
+        const currentStatus = order.status;
+        let isValidTransition = false;
 
-      if (
-        currentStatus === "pending" &&
-        (status === "confirmed" || status === "canceled")
-      )
-        isValidTransition = true;
-      if (
-        currentStatus === "confirmed" &&
-        (status === "shipping" || status === "canceled")
-      )
-        isValidTransition = true;
-      if (currentStatus === "shipping" && status === "delivered")
-        isValidTransition = true;
+        if (
+          currentStatus === "pending" &&
+          (status === "confirmed" || status === "canceled")
+        )
+          isValidTransition = true;
+        if (
+          currentStatus === "confirmed" &&
+          (status === "shipping" || status === "canceled")
+        )
+          isValidTransition = true;
+        if (currentStatus === "shipping" && status === "delivered")
+          isValidTransition = true;
 
-      if (currentStatus === "canceled" && status === "delivered")
-        isValidTransition = true;
+        if (currentStatus === "canceled" && status === "delivered")
+          isValidTransition = true;
 
-      if (!isValidTransition) {
-        return res.status(400).json({
-          error: `Invalid state transition from ${currentStatus} to ${status}`,
-        });
-      }
+        if (!isValidTransition) {
+          return res.status(400).json({
+            error: `Invalid state transition from ${currentStatus} to ${status}`,
+          });
+        }
 
-      db.run(
-        "UPDATE orders SET status = ? WHERE id = ?",
-        [status, req.params.id],
-        function (err) {
-          res.json({ message: "Order status updated" });
-        },
-      );
-    },
-  );
+        db.run(
+          "UPDATE orders SET status = ? WHERE id = ?",
+          [status, req.params.id],
+          function (err) {
+            res.json({ message: "Order status updated" });
+          },
+        );
+      },
+    );
 });
 
 app.listen(PORT, () => {
