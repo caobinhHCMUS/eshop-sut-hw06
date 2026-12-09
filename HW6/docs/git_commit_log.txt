@@ -1,3 +1,20 @@
+commit 761c6946ca6bc9a9d35910b08af10c2a1536e93c
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:26:46 2026 +0700
+
+    docs(hw06): record self-assessed grade for Moodle archive
+
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ HW6/README.md                     |   2 +-
+ HW6/docs/23120216_HW06_Report.md  |   4 ++--
+ HW6/docs/23120216_HW06_Report.pdf | Bin 93029 -> 92965 bytes
+ HW6/docs/AI_Audit_Report.md       |   1 +
+ HW6/docs/AI_Audit_Report.pdf      | Bin 89269 -> 89484 bytes
+ HW6/docs/AI_Critique.pdf          | Bin 79632 -> 79632 bytes
+ HW6/docs/git_commit_log.txt       |  11 +++++++++++
+ 7 files changed, 15 insertions(+), 3 deletions(-)
+
 commit 9dc14f35476bfe7aee49c79a6bc9fb1b8a8126bc
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:26:00 2026 +0700
