@@ -29,7 +29,7 @@ Rubric và thang điểm chính thức không có trong workspace. Bảng dướ
 | Newman execution và test reports | Hoàn thành | Chờ rubric chính thức | 220 requests / 517 assertions / 0 failures (combined) |
 | Bug analysis và CI/CD | Hoàn thành | Chờ rubric chính thức | Bug Report, GitHub Issues, 2 sample runs |
 | G9.5, workbook và AI reflection | Hoàn thành | Chờ rubric chính thức | Skill, Excel 4 sheets, AI_Critique |
-| **Tổng** | **Hoàn thành deliverables** | **Chưa quy đổi** | **Không tự suy đoán thang điểm** |
+| **Tổng điểm tự đánh giá** | **096 / 100** | **Do sinh viên cung cấp** | **Điểm tự chọn 96, định dạng 3 chữ số cho file nộp Moodle** |
 
 ## Test Summary Report
 

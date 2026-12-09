@@ -1,3 +1,14 @@
+commit 9dc14f35476bfe7aee49c79a6bc9fb1b8a8126bc
+Author: caobinhHCMUS <ctbinh19@gmail.com>
+Date:   Wed Dec 9 12:26:00 2026 +0700
+
+    chore(hw06): refresh submission commit history
+
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ HW6/docs/git_commit_log.txt | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
 commit 930745e1c7a352085caea4f7987c8777d28f488d
 Author: caobinhHCMUS <ctbinh19@gmail.com>
 Date:   Wed Dec 9 12:25:31 2026 +0700
