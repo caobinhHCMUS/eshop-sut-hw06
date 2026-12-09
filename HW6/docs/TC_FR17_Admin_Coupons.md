@@ -1,13 +1,8 @@
 # Test Cases — FR-17 Admin Coupons
 
-> Trạng thái: Khung ban đầu; chưa sinh test cases.
+- **Endpoint:** `POST /api/admin/coupons`
+- **Test cases:** 9, gồm 3 regression scenarios và 6 dòng data-driven.
+- **Nguồn chuẩn:** [api3_admin_coupons_testcases.md](./api3_admin_coupons_testcases.md).
+- **Dữ liệu chạy:** [coupon_data.csv](../postman/coupon_data.csv).
 
-## Endpoint đã chọn
-
-- `POST /api/admin/coupons`
-
-## Test Cases
-
-| TC ID | Scenario | Preconditions | Request | Expected result | Actual result | Status |
-|---|---|---|---|---|---|---|
-| — | Chưa soạn | — | — | — | — | — |
+Các body và yêu cầu role được đối chiếu với `api_specification.md`. Quy tắc giới hạn chiết khấu, mã HTTP và response schema chưa được tài liệu gốc định nghĩa được đánh dấu `INCOMPLETE`.

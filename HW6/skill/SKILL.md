@@ -1,33 +1,53 @@
-# HW06 API Testing Agent Skill
+---
+name: hw06-api-test-generator
+description: Generate traceable API test cases for the approved EShop HW06 endpoints from api_specification.md, distinguish documented requirements from assumptions, and prepare Postman/Newman deliverables under HW6.
+---
+
+# HW06 API Test Generator
 
 ## Purpose
 
-Provide a repeatable, reviewable workflow for the HW06 API testing deliverables, including G9.5. Keep all generated work inside `HW6/` and preserve the SUT source.
+Create auditable API test-design artifacts for the three approved HW06 features while preserving the system under test (SUT). This skill supports human-reviewed API requirement extraction, test-case design, Postman/Newman planning, and reporting.
 
-## Scope
+## Approved scope
 
-- Pool A: FR-04 — `PUT /api/users/me`
-- Pool B: FR-08 — `POST /api/checkout`
-- Pool C: FR-17 — `POST /api/admin/coupons`
+- Pool A / FR-04: `PUT /api/users/me`
+- Pool B / FR-08: `POST /api/checkout`
+- Pool C / FR-17: `POST /api/admin/coupons`
+
+Do not silently expand the endpoint scope. Ask for clarification when a required behavior, field, limit, or status is not specified.
+
+## Inputs
+
+- `api_specification.md` as the contract source.
+- Explicitly approved endpoint scope and any user-supplied business rules.
+- Existing test-case documents, Postman collection/environment, and isolated test results where available.
 
 ## Workflow
 
-1. Read the approved API specification and relevant SUT implementation.
-2. Record endpoint behavior, requirement gaps, and assumptions before designing tests.
-3. Generate traceable test cases only after the user approves the endpoint scope.
-4. Review requests and assertions against requirements and avoid unintended SUT changes.
-5. Store test documentation in `HW6/docs/` and Postman assets/data in `HW6/postman/`.
-6. For an explicitly requested execution, store Newman outputs in `HW6/reports/`.
-7. For each important Generate, Audit, Extend, or Execute interaction, append a dated summary to `HW6/docs/AI_Audit_Report.md` and make a separate commit containing only the HW6 work.
+1. Read the API specification and identify each endpoint's method, path, authentication/role, headers, parameters, body fields, validations, and documented responses.
+2. Keep specification-backed requirements separate from user-supplied rules, observations, and unknowns. Never use undocumented controller behavior as the expected result.
+3. Design traceable cases using equivalence partitioning, boundary-value analysis, state transitions, security probes, and response-schema checks as appropriate. Record preconditions and test data.
+4. Audit field names, status codes, response assertions, and setup steps against the specification. Mark unsupported expectations `INCOMPLETE` and explain the gap rather than inventing a contract.
+5. Generate or update artifacts only under `HW6/`; preserve the SUT unless the user explicitly authorizes code changes.
+6. When execution is explicitly requested, use an authorized test environment, run the selected Postman/Newman collection, save reports under `HW6/reports/`, and distinguish verified results from unexecuted scenarios.
+7. Append a concise interaction record to `HW6/docs/AI_Audit_Report.md` for important Generate, Audit, Extend, or Execute work. Stage only task-scoped files and create the requested commit.
 
-## Constraints
+## Output conventions
 
-- Do not edit SUT code unless explicitly requested.
-- Do not put credentials or live tokens in committed files.
-- Do not generate or execute test cases before the user authorizes that step.
-- Keep each commit scoped to the artifacts for that interaction.
+- Markdown cases use stable IDs and include category, scenario, preconditions, request, expected status/response, and audit status/reason.
+- Postman requests use environment variables and non-secret test data; never commit live tokens, credentials, or personal data.
+- Reports state the exact run scope and measured counts. Do not infer per-API results from an aggregate run unless the report provides that breakdown.
+- For concurrent or cross-user tests, describe required fixtures and synchronization; do not claim a race condition was reproduced without execution evidence.
 
-## Architecture and Pseudocode
+## Safety and quality constraints
 
-- [Agent Skill architecture](./agent_skill_architecture.mmd)
-- [Workflow pseudocode](./pseudocode.md)
+- Do not target external systems or use credentials without authorization.
+- Do not modify production or SUT source code unless explicitly requested.
+- Do not assume missing validation rules, response schemas, or status codes.
+- Preserve existing worktree changes outside the requested deliverables.
+
+## Architecture and pseudocode
+
+- [Architecture diagram source](./architecture_diagram.mmd)
+- [Python-style generator pseudocode](./test_generator_pseudocode.py)

@@ -1,44 +1,57 @@
 # HW06 — API Testing
 
-> **Phạm vi:** Pool A — FR-04 (hồ sơ cá nhân), Pool B — FR-08 (checkout), Pool C — FR-17 (quản lý coupon Admin).
-> **SUT:** EShop API. Tất cả tài liệu, dữ liệu và sản phẩm kiểm thử của bài tập được lưu bên trong `HW6/`.
+> **Sinh viên:** 23120216
+> **SUT:** EShop API
+> **Phạm vi:** Pool A — FR-04, Pool B — FR-08, Pool C — FR-17
+> **Nguyên tắc:** Tài liệu, test data, scripts và reports của bài tập nằm trong `HW6/`; không chỉnh sửa SUT nếu chưa được yêu cầu.
 
-## Cấu trúc
+## Deliverables
 
-- `docs/` — test cases, báo cáo, bug report và nhật ký AI.
-- `postman/` — collection, environment và dữ liệu chạy test.
-- `reports/` — báo cáo Newman và workbook tổng hợp.
-- `skill/` — tài liệu Agent Skill cho G9.5.
+- Báo cáo chính: [docs/23120216_HW06_Report.md](./docs/23120216_HW06_Report.md)
+- Test-case workbook: [reports/23120216_HW06_TestCases.xlsx](./reports/23120216_HW06_TestCases.xlsx)
+- API test cases: [API 1](./docs/api1_users_me_testcases.md), [API 2](./docs/api2_checkout_testcases.md), [API 3](./docs/api3_admin_coupons_testcases.md)
+- Bug report: [docs/Bug_Report.md](./docs/Bug_Report.md)
+- CI/CD: [docs/CICD_Report.md](./docs/CICD_Report.md)
+- Agent Skill G9.5: [skill/SKILL.md](./skill/SKILL.md)
+- AI critique: [docs/AI_Critique.md](./docs/AI_Critique.md)
 
 ## Assessment Template
 
-| Tiêu chí theo đề bài | Điểm tối đa | Điểm tự chấm | Minh chứng / ghi chú |
-|---|---:|---:|---|
-| [Điền tiêu chí 1] | — | — | — |
-| [Điền tiêu chí 2] | — | — | — |
-| [Điền tiêu chí 3] | — | — | — |
-| **Tổng** | **—** | **—** | |
+Rubric và thang điểm chính thức không có trong workspace. Bảng dưới ghi nhận mức hoàn thành và minh chứng; không tự gán trọng số/điểm. Quy đổi điểm sau khi đối chiếu rubric của giảng viên.
 
-> Thay các dòng placeholder bằng tiêu chí và thang điểm chính thức của đề bài.
+| Tiêu chí | Tự đánh giá | Điểm theo rubric | Minh chứng |
+|---|---|---|---|
+| API scope, test design và audit | Hoàn thành | Chờ rubric chính thức | 3 bộ test case; 95 test cases tổng |
+| Postman collection và data-driven | Hoàn thành | Chờ rubric chính thức | Collection, environment, CSV |
+| Newman execution và test reports | Hoàn thành | Chờ rubric chính thức | 220 requests / 517 assertions / 0 failures (combined) |
+| Bug analysis và CI/CD | Hoàn thành | Chờ rubric chính thức | Bug Report, GitHub Issues, 2 sample runs |
+| G9.5, workbook và AI reflection | Hoàn thành | Chờ rubric chính thức | Skill, Excel 4 sheets, AI_Critique |
+| **Tổng** | **Hoàn thành deliverables** | **Chưa quy đổi** | **Không tự suy đoán thang điểm** |
 
 ## Test Summary Report
 
-| API / Feature | Tổng test | Passed | Failed | Skipped | Pass rate | Bug / ghi chú |
-|---|---:|---:|---:|---:|---:|---|
-| Pool A — FR-04 Profile | 0 | 0 | 0 | 0 | N/A | Chưa chạy |
-| Pool B — FR-08 Checkout | 0 | 0 | 0 | 0 | N/A | Chưa chạy |
-| Pool C — FR-17 Admin Coupons | 0 | 0 | 0 | 0 | N/A | Chưa chạy |
-| **Tổng** | **0** | **0** | **0** | **0** | **N/A** | |
+| API / Feature | Test cases | VALID | INCOMPLETE | INVALID | Newman / execution evidence |
+|---|---:|---:|---:|---:|---|
+| Pool A — FR-04 `PUT /api/users/me` | 42 | 3 | 39 | 0 | Included in combined full run; per-API breakdown unavailable |
+| Pool B — FR-08 `POST /api/checkout` | 44 | 3 | 41 | 0 | Included in combined full run; per-API breakdown unavailable |
+| Pool C — FR-17 `POST /api/admin/coupons` | 9 | 0 | 9 | 0 | Data-driven: 6 iterations, 12 requests, 30 assertions, 0 failures |
+| **Total designed** | **95** | **6** | **89** | **0** | **Combined full run: 220 requests, 517 assertions, 0 failures** |
 
-## Trạng thái
+> `VALID/INCOMPLETE/INVALID` mô tả mức độ test oracle được hỗ trợ bởi spec, không phải runtime outcome. Full regression figures là aggregate, không được chia theo API khi report không cung cấp breakdown. Data-driven report riêng xác nhận 6 rows pass.
 
-- [ ] Đặc tả và test cases
-- [ ] Postman collection, environment và data
-- [ ] Newman execution và HTML reports
-- [ ] Excel Test Cases
-- [ ] Báo cáo tổng hợp, CI/CD và bug
-- [ ] G9.5 Agent Skill
+## Workspace map
 
-## Quy ước
+- `docs/` — test cases, final report, AI audit/critique, defects, CI/CD evidence.
+- `postman/` — collection, environment, CSV/JSON test data.
+- `reports/` — Newman HTML, Excel workbook, and workbook-generation script.
+- `skill/` — G9.5 Agent Skill, pseudocode, Mermaid architecture sources.
 
-Không chỉnh sửa mã nguồn SUT trong quá trình làm bài nếu chưa được yêu cầu. Mỗi lượt Generate, Audit, Extend hoặc Execute cần được ghi vào `docs/AI_Audit_Report.md` và commit riêng.
+## Completion status
+
+- [x] Three selected APIs documented and test cases audited
+- [x] Postman collection, environment, and data files
+- [x] Newman reports and CI/CD evidence
+- [x] Four-sheet Excel test-case workbook
+- [x] Bug report and final summary report
+- [x] Agent Skill, architecture, and pseudocode
+- [x] AI critique and AI audit log

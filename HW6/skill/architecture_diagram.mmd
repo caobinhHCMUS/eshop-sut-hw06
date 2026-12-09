@@ -1,0 +1,19 @@
+flowchart TD
+    U[User / Tester] --> SK[Agent Skill: HW06 API Test Generator]
+    SK --> S[api_specification.md]
+    S --> X[Extract endpoint contract]
+    U --> A[Approved endpoint scope / extra business rules]
+    A --> X
+    X --> T[Design EP / BVA / state / security cases]
+    T --> AU[Audit oracle, fields, status, schema, preconditions]
+    AU -->|Unsupported expectation| INC[Mark INCOMPLETE with reason]
+    INC --> T
+    AU -->|Reviewed| MD[Write Markdown cases]
+    AU -->|Reviewed| PM[Write Postman collection and data]
+    MD --> H[Human review]
+    PM --> H
+    H -->|Execution explicitly approved| N[Newman]
+    N --> R[HW6/reports]
+    H --> D[HW6/docs and AI audit log]
+    R --> D
+    D --> G[Scoped Git commit]
